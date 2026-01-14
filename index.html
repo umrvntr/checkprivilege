@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Индекс привилегий — офлайн</title>
+  <style>
+    :root{--bg:#0f1115;--card:#171923;--ink:#e8e8ef;--muted:#a9adc1;--accent:#7aa2f7;--good:#3fb950;--warn:#f2cc60;--bad:#ef4444}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+    .wrap{max-width:900px;margin:0 auto;padding:24px}
+    .card{background:var(--card);border:1px solid #23263a;border-radius:16px;padding:20px;margin-bottom:16px}
+    h1{font-size:26px;margin:0 0 8px}
+    h2{font-size:18px;margin:16px 0 8px;color:var(--muted)}
+    p{margin:8px 0}
+    .grid{display:grid;gap:12px}
+    @media (min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+    fieldset{border:1px solid #262a40;border-radius:12px;padding:12px}
+    legend{padding:0 4px;color:var(--muted)}
+    .q{margin:8px 0}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    label.qtext{flex:1 1 360px}
+    .opts{display:flex;gap:8px}
+    .pill{display:inline-flex;gap:6px;align-items:center;border:1px solid #2a3050;border-radius:999px;padding:6px 10px;cursor:pointer}
+    input[type=radio]{accent-color:var(--accent)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    button{border:1px solid #2b3258;background:#1b1f33;color:var(--ink);padding:10px 14px;border-radius:10px;cursor:pointer}
+    button.primary{background:var(--accent);border-color:var(--accent);color:#0b1020}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    .muted{color:var(--muted)}
+    .result{display:none}
+    .result.show{display:block}
+    .badge{display:inline-block;border-radius:999px;padding:4px 10px;border:1px solid #2a3050;margin-right:8px}
+    .good{color:#c7f5d2;background:#12351e;border-color:#204f2d}
+    .warn{color:#fff2c2;background:#3a2e07;border-color:#594911}
+    .bad{color:#ffd2d2;background:#3a0f12;border-color:#5b1a1f}
+    .list{display:grid;gap:6px}
+    .small{font-size:13px}
+    .footer{margin-top:8px;color:var(--muted)}
+    .hr{height:1px;background:#262a40;margin:12px 0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Индекс привилегий — офлайн</h1>
+      <p class="muted small">Файл работает локально. Отправок в сеть нет. Данные никуда не сохраняются.</p>
+    </div>
+
+    <form id="form">
+      <div class="card">
+        <h2>Жильё и базовый комфорт</h2>
+        <div class="grid">
+          <fieldset>
+            <legend>Жильё</legend>
+            <div class="q row">
+              <label class="qtext">Отдельное жильё, не комната и не общежитие</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q1" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q1" value="1"> частично</label>
+                <label class="pill"><input type="radio" name="q1" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Отопление и горячая вода круглый год</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q2" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q2" value="1"> иногда</label>
+                <label class="pill"><input type="radio" name="q2" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Стабильное электричество без частых отключений</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q3" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q3" value="1"> иногда</label>
+                <label class="pill"><input type="radio" name="q3" value="2"> да</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Питание и вода</legend>
+            <div class="q row">
+              <label class="qtext">Чистая вода из крана без кипячения</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q4" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q4" value="1"> иногда</label>
+                <label class="pill"><input type="radio" name="q4" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">В рационе ежедневно есть свежие овощи и белок</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q5" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q5" value="1"> иногда</label>
+                <label class="pill"><input type="radio" name="q5" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Не приходилось пропускать приёмы пищи из‑за денег</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q6" value="0"> да, приходилось</label>
+                <label class="pill"><input type="radio" name="q6" value="1"> редко</label>
+                <label class="pill"><input type="radio" name="q6" value="2"> нет</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Здоровье</legend>
+            <div class="q row">
+              <label class="qtext">Медстраховка или деньги на лечение без займов</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q7" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q7" value="1"> частично</label>
+                <label class="pill"><input type="radio" name="q7" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Профилактические визиты к врачу раз в год</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q8" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q8" value="1"> редко</label>
+                <label class="pill"><input type="radio" name="q8" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Доступ к нужным лекарствам без длительного ожидания</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q9" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q9" value="1"> иногда</label>
+                <label class="pill"><input type="radio" name="q9" value="2"> да</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Безопасность</legend>
+            <div class="q row">
+              <label class="qtext">Оценка безопасности района 8–10 из 10</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q10" value="0"> ниже 6</label>
+                <label class="pill"><input type="radio" name="q10" value="1"> 6–7</label>
+                <label class="pill"><input type="radio" name="q10" value="2"> 8–10</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Ночью гулять по району ощущается безопасно</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q11" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q11" value="1"> иногда</label>
+                <label class="pill"><input type="radio" name="q11" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Надёжные замки/домофон/камеры или охрана</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q12" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q12" value="1"> частично</label>
+                <label class="pill"><input type="radio" name="q12" value="2"> да</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Финансовая устойчивость</legend>
+            <div class="q row">
+              <label class="qtext">Подушка безопасности минимум на 3 месяца расходов</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q13" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q13" value="1"> почти</label>
+                <label class="pill"><input type="radio" name="q13" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Нет высокопроцентных долгов</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q14" value="0"> есть</label>
+                <label class="pill"><input type="radio" name="q14" value="1"> были</label>
+                <label class="pill"><input type="radio" name="q14" value="2"> нет</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">За прошлый год не приходилось занимать на базовые нужды</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q15" value="0"> приходилось</label>
+                <label class="pill"><input type="radio" name="q15" value="1"> редко</label>
+                <label class="pill"><input type="radio" name="q15" value="2"> нет</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Время и работа</legend>
+            <div class="q row">
+              <label class="qtext">Оплачиваемый отпуск 10+ рабочих дней в год</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q16" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q16" value="1"> меньше</label>
+                <label class="pill"><input type="radio" name="q16" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Свободное время на хобби каждую неделю</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q17" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q17" value="1"> редко</label>
+                <label class="pill"><input type="radio" name="q17" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Работа не угрожает здоровью на постоянной основе</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q18" value="0"> угрожает</label>
+                <label class="pill"><input type="radio" name="q18" value="1"> иногда</label>
+                <label class="pill"><input type="radio" name="q18" value="2"> да</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Мобильность и связь</legend>
+            <div class="q row">
+              <label class="qtext">Действующий загранпаспорт</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q19" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q19" value="1"> в процессе</label>
+                <label class="pill"><input type="radio" name="q19" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Реально выехать в другую страну на короткий отдых в течение года</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q20" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q20" value="1"> с трудом</label>
+                <label class="pill"><input type="radio" name="q20" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Смартфон и быстрый домашний интернет</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q21" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q21" value="1"> частично</label>
+                <label class="pill"><input type="radio" name="q21" value="2"> да</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Социальная поддержка</legend>
+            <div class="q row">
+              <label class="qtext">Партнёр или близкий круг с принятием и поддержкой</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q22" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q22" value="1"> ограниченно</label>
+                <label class="pill"><input type="radio" name="q22" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Есть к кому обратиться за помощью в экстренной ситуации</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q23" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q23" value="1"> иногда</label>
+                <label class="pill"><input type="radio" name="q23" value="2"> да</label>
+              </div>
+            </div>
+            <div class="q row">
+              <label class="qtext">Домашние животные или другие «необязательные» траты без стресса</label>
+              <div class="opts">
+                <label class="pill"><input type="radio" name="q24" value="0"> нет</label>
+                <label class="pill"><input type="radio" name="q24" value="1"> иногда тяжело</label>
+                <label class="pill"><input type="radio" name="q24" value="2"> да</label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="hr"></div>
+        <div class="actions">
+          <button type="button" id="fillDemo">Заполнить демо‑ответы</button>
+          <button type="reset">Сброс</button>
+          <button type="button" class="primary" id="calc">Рассчитать</button>
+          <button type="button" id="print">Печать/сохранить PDF</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="card result" id="result">
+      <h2>Результат</h2>
+      <p>
+        Баллы: <span id="score" class="badge"></span>
+        Процентиль: <span id="percentile" class="badge"></span>
+        Позиция: <span id="tier" class="badge"></span>
+      </p>
+      <p class="small muted">Процентиль показывает, какой доли мирового населения равен или ниже ваш результат. Пример: 98-й процентиль ≈ топ 2%.</p>
+      <div class="hr"></div>
+      <div class="grid">
+        <div>
+          <h3>Сильные стороны</h3>
+          <div class="list small" id="strengths"></div>
+        </div>
+        <div>
+          <h3>Зоны риска</h3>
+          <div class="list small" id="risks"></div>
+        </div>
+      </div>
+      <div class="hr"></div>
+      <p class="footer small">Методика — оценка доступности благ и устойчивости без вопросов о доходе. Расчёт выполняется локально в браузере.</p>
+    </div>
+  </div>
+
+  <script>
+    // Конфигурация шкалы перевода баллов в оценку по миру
+    const BANDS = [
+      {min:0,  max:10, tier:"вне верхних 50%", p:50},
+      {min:11, max:16, tier:"топ 50–30%",      p:70},
+      {min:17, max:22, tier:"топ 30–20%",      p:80},
+      {min:23, max:27, tier:"топ 20–10%",      p:90},
+      {min:28, max:32, tier:"топ 10–5%",       p:95},
+      {min:33, max:36, tier:"топ 5–2%",        p:98},
+      {min:37, max:40, tier:"топ 2–1%",        p:99},
+      {min:41, max:48, tier:"топ 1%",          p:99.5},
+    ];
+
+    // Тексты вопросов для подсказок «сильные/риски»
+    const QUESTIONS = Array.from({length:24}, (_,i)=>{
+      const map = {
+        1:"Отдельное жильё",
+        2:"Отопление и горячая вода",
+        3:"Стабильное электричество",
+        4:"Чистая вода из крана",
+        5:"Свежие овощи и белок ежедневно",
+        6:"Приёмы пищи без пропусков из‑за денег",
+        7:"Медстраховка/деньги на лечение",
+        8:"Профилактика у врача",
+        9:"Доступ к лекарствам",
+        10:"Безопасный район",
+        11:"Безопасные прогулки ночью",
+        12:"Защищённый дом (замки/домофон/камеры)",
+        13:"Подушка 3+ месяца",
+        14:"Нет дорогих долгов",
+        15:"Не занимать на базовые нужды",
+        16:"Оплачиваемый отпуск",
+        17:"Время на хобби",
+        18:"Работа без вреда для здоровья",
+        19:"Действующий загранпаспорт",
+        20:"Реальная поездка за границу в год",
+        21:"Смартфон и быстрый интернет",
+        22:"Поддерживающий круг/партнёр",
+        23:"Есть к кому обратиться в экстренной ситуации",
+        24:"Необязательные траты без стресса"
+      };
+      return map[i+1];
+    });
+
+    function calcScore(){
+      const inputs = document.querySelectorAll('input[type=radio]:checked');
+      let score = 0; const answers = {};
+      inputs.forEach(el=>{ score += Number(el.value); answers[el.name] = Number(el.value); });
+      return {score, answers};
+    }
+
+    function bandFor(score){
+      return BANDS.find(b=>score>=b.min && score<=b.max) || BANDS[BANDS.length-1];
+    }
+
+    function listStrengthsAndRisks(answers){
+      const strengths=[], risks=[];
+      for(let i=1;i<=24;i++){
+        const key = 'q'+i;
+        const v = answers[key] ?? -1;
+        if(v===2) strengths.push(QUESTIONS[i-1]);
+        if(v===0) risks.push(QUESTIONS[i-1]);
+      }
+      return {strengths, risks};
+    }
+
+    function renderResult(){
+      const {score, answers} = calcScore();
+      const band = bandFor(score);
+      const res = document.getElementById('result');
+      document.getElementById('score').textContent = `${score} из 48`;
+      document.getElementById('percentile').textContent = `${band.p}‑й процентиль`;
+      document.getElementById('tier').textContent = band.tier;
+      const {strengths, risks} = listStrengthsAndRisks(answers);
+      const sEl = document.getElementById('strengths');
+      const rEl = document.getElementById('risks');
+      sEl.innerHTML = strengths.length? strengths.map(s=>`<span class="badge good">${s}</span>`).join(' ') : '<span class="muted">требуются ответы с «да»</span>';
+      rEl.innerHTML = risks.length? risks.map(s=>`<span class="badge bad">${s}</span>`).join(' ') : '<span class="muted">нет явных рисков</span>';
+      res.classList.add('show');
+      res.scrollIntoView({behavior:'smooth'});
+    }
+
+    document.getElementById('calc').addEventListener('click', renderResult);
+    document.getElementById('print').addEventListener('click', ()=>window.print());
+
+    document.getElementById('fillDemo').addEventListener('click', ()=>{
+      // Демо: высокий уровень
+      const high = {
+        q1:2,q2:2,q3:2,q4:2,q5:2,q6:2,q7:2,q8:2,q9:2,q10:2,q11:2,q12:2,
+        q13:2,q14:2,q15:2,q16:2,q17:2,q18:2,q19:2,q20:2,q21:2,q22:2,q23:2,q24:2
+      };
+      for(const [k,v] of Object.entries(high)){
+        const el = document.querySelector(`input[name="${k}"][value="${v}"]`);
+        if(el) el.checked = true;
+      }
+      renderResult();
+    });
+  </script>
+</body>
+</html>
